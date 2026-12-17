@@ -18,7 +18,7 @@ Wildfire Cost Causation is software that utilities run on their own machines. It
 
 | | |
 |---|---|
-| **Risk** | Wildfire risk for each facility, segment of line and circuit-mile, estimated from the utility's own history and public records, with its uncertainty. |
+| **Risk** | Wildfire risk for each pole, segment of line and circuit-mile, by cause, estimated from the utility's own history and public records, with its uncertainty. It also prepares a report for the utility's own insurance renewal, which states the risk and never a price. |
 | **Rate Case** | Two halves that work together. **Revenue Requirements** shows where, when and how to invest to reduce wildfire risk: a library of mitigation measures, the portfolio that does the most within the budget and the limits on crews, permits and supplies, a multi-year schedule, and the plan's cost carried through to each class's rates. **Rate Design** connects costs to the customers whose service depends on each facility, allocates the authorized revenue requirement so that it reconciles exactly, and evaluates rate-design options and their bill impacts. |
 | **Operations** *(later)* | Each segment's fire risk now and over the coming days, from the same calibrated model fed live conditions. How familiar today's conditions are to the model is shown as confidence. Risk levels are calibrated to actual fires, never to past shutoff decisions. It advises; the utility sets the levels at which it acts. |
 
@@ -27,6 +27,10 @@ Each module runs on its own and can take its inputs from another module, from th
 ### An interactive planner
 
 Planners build and edit an investment plan on a map and a timeline. They can lock projects, change limits, and watch wildfire risk, shutoff hours, cost and each class's rate impact update as they go, with plans compared side by side. Those instant figures are always labeled as estimates, with their error. Only a full, verified run of a settled plan can go into a filing.
+
+### What-if testing
+
+A planner can test a change to the utility's lines and equipment in the model and see the risk reduction it would bring: moving a line underground, covering a conductor, stronger poles, wider vegetation clearance, different protection settings. Each result can be traced back step by step, so the planner can see why the model gives its answer. Every effect is color-coded by the strength of the evidence behind it, and the utility decides how to use it. Machine learning gives instant answers, suggests where an upgrade would work best and what to try, and warns when a question is outside the model's experience, but it never sets a result by itself. Testing a physical change on our model uses the Risk module.
 
 ### A model that keeps improving
 
@@ -42,11 +46,13 @@ The Risk model is developed with a proprietary model-development mechanism that 
 
 ## What it produces
 
-- Wildfire risk for each facility, each segment of line and each circuit-mile.
+- Wildfire risk for each pole, each segment of line and each circuit-mile, by cause.
+- What-if results for proposed changes to lines and equipment, each with its evidence level.
 - Investment plans: which measures, where and in which years, how much risk each removes for its cost, and what the plan does to each class's rates.
 - Each customer class's share of responsibility for wildfire costs, with its uncertainty.
 - An allocation of the authorized wildfire revenue requirement that reconciles to it exactly.
 - Rate-design options and their bill impacts.
+- A report for the utility's own insurance renewal.
 - Exhibits and a reproducible record of every run, ready for testimony.
 
 ## How it fits together
@@ -73,7 +79,7 @@ flowchart LR
 
 ## Principles it's built on
 
-- **On the utility's own machines, under the utility's own settings.** How the software uses the network, whether any data leaves the machine, and whether it uses live data are the utility's choices. The defaults are the most protective. The software reaches only its maker's own service, for updates, license activation and crash reports the user chooses to send. Nothing else leaves the machine, and every model run works with the network cut off. It collects no usage statistics, and nothing ever connects into a utility's machine.
+- **On the utility's own machines, under the utility's own settings.** How the software uses the network, whether any data leaves the machine, and whether it uses live data are the utility's choices. The defaults are the most protective. The software reaches only its maker's own service, for updates, license activation and crash reports the user chooses to send. Nothing else leaves the machine, and every model run works with the network cut off. It collects no usage statistics, and nothing ever connects into a utility's machine. Inside the utility's own workspace the model uses its data at full precision; what goes outside, and in what form, is the utility's decision. The software warns about and labels sensitive data rather than refusing, and every change of a setting is recorded in the utility's own log.
 - **Complete on one utility's data.** Every module works fully on a single utility's own data. Learning across utilities, when it comes, will be optional and off by default.
 - **Reproducible.** Every run writes a record of its inputs, settings and random seeds that lets any licensed party regenerate the same results exactly.
 - **Policy choices are explicit.** Ratemaking choices belong to the parties and the commission. Each one is recorded with the run and reported apart from the modeled result.
@@ -97,12 +103,12 @@ It is built with Claude Code under a written specification and process: planned 
 - **Offline:** every test runs with networking cut off.
 - **Reproducibility:** each run is repeated from its record and every output compared.
 - **Guards:** each automated guard is shown to catch the defect it watches for.
-- **Privacy:** every file the program writes is searched for test customers who must never appear.
+- **Privacy:** every file the program writes is searched for planted test customers, who may appear only inside the encrypted customer files.
 - **Performance:** run time and memory are held to set budgets.
 
 ## Where it stands (December 2026)
 
-**In development.** The build began in December 2026 and is in its first milestones. The Risk and Rate Case modules come first and Operations last. Nothing is ready for use on a real utility's data yet.
+**In development.** The build began in December 2026. Built so far: data import and quality checks, a demo utility made from public data, and tracing which customers depend on each line. Under way now: cost allocation, reconciliation and rate design. Next come the risk model and what-if testing, then the desktop application and a full demo study. The Risk and Rate Case modules come first and Operations last. Nothing is ready for use on a real utility's data yet.
 
 ---
 
