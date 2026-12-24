@@ -65,6 +65,57 @@ flowchart LR
   R -.-> OP["Operations (later)<br/>live risk"]
 ```
 
+## For modelers: how it works inside
+
+The model runs as seven layers, each with its own model in the software and each able to take another model's results instead, through documented exchange formats. Every layer is validated against its own evidence before the chain is validated end to end, so that an error in one layer cannot hide behind compensation in another.
+
+| Layer | What it does |
+|---|---|
+| **1 · Historical calibration** | It estimates, from the utility's own records and with their uncertainty, the rates of equipment failures and contacts against energized exposure, the probability that each event becomes an ignition, and the effects of mitigation, pooling information across comparable assets. |
+| **2 · Stochastic simulation** | It generates many full modeled years of weather, fuel, equipment, operations, failures, contacts and ignitions from the calibrated relationships, forming the Monte Carlo core of the model. |
+| **3 · Fire spread and consequences** | Each simulated ignition spreads across the landscape from fuels, weather, terrain and the built environment alone, because the spread code is barred from reading anything about the electric network. Its consequences then become losses for each simulated year. |
+| **4 · Network attribution** | It traces service from each facility to the customers who depend on it, working out in what proportion they depend on each network element under each configuration and dispatch case. |
+| **5 · Cost causation** | For each cost pool it establishes who must be served for the cost or risk to exist, how much of the pool varies with what customers do (tested against history and against counterfactual runs), and how the rest is divided under a declared shared-cost convention. |
+| **6 · Allocation** | It builds cost pools and responsibility indices from the simulated losses, allocates each authorized revenue requirement to customers, schedules and classes, compares allocation methods side by side and reconciles every pool exactly. |
+| **7 · Rate design** | It designs the part of each schedule's rates that recovers that schedule's share of the wildfire revenue requirement, producing tariff options and their bill impacts as evidence rather than as a final tariff. |
+
+Its public inputs include NOAA's High-Resolution Rapid Refresh weather analyses, LANDFIRE fuels and topography, and public historical fire records, which it combines with the utility's own GIS, outage, customer and power-flow extracts.
+
+### Methodological guardrails
+
+Every run records in its manifest that each of these checks ran:
+
+- Assets that have not recorded an ignition are not treated as having zero risk, because the calibration pools information across comparable assets.
+- Hours when a line was de-energized are removed from its exposure, so that the absence of an ignition during a shutoff does not count as evidence of low risk.
+- Loss measures in different units or from different perspectives are combined only through explicit weights.
+- Costs that are already assigned are weighted again by a risk score only under an explicit rule that prevents double counting.
+- Each customer's share of a loss is computed simulation by simulation rather than as an average share multiplied by an average loss.
+- Tail measures are drawn from whole-system outcomes in each simulated year, not by summing individual assets' percentiles.
+- Weighted estimators are used whenever scenario weights differ.
+- Modeled societal harm, the utility's financial exposure and authorized recovery stay separate, with only authorized amounts allocated as money.
+- Short-run and long-run counterfactuals stay separate, each with its declared horizon.
+- Every cost pool reconciles exactly to its authorized revenue requirement in decimal arithmetic, with an estimated pool kept apart from authorized ones.
+
+### Validation
+
+- Tier 1 verifies the fire-behavior equations against values computed by hand from their primary sources and against the U.S. Forest Service's reference tools (BehavePlus and Behave7, FlamMap), along with analytic cases such as a fire's shape under constant wind on flat ground and convergence as the grid is refined.
+- Tier 2 hindcasts the model against public historical fire records on held-out years and areas, which are fixed in a hashed file before any result on them is computed. Calibration cannot read those held-out records, which an automated guard confirms.
+- Tier 3 compares the model's results with published benchmark studies.
+- Every acceptance threshold is a recorded setting that may not change in the same commit as the model change it would let pass. Every result is reported, pass or fail, with relative and absolute accuracy shown separately.
+
+### Reproducibility and integrity
+
+- Every run writes a manifest of its inputs, settings, policy choices, model version and the seeds of every random draw, which the licensee can seal with its own Ed25519 signing key.
+- Runs with the same key produce the same output hashes, with outputs bit-identical on Windows and Linux.
+- Money is computed in decimal arithmetic, so every allocation reconciles to the cent.
+
+### Security and the software supply chain
+
+- Only one component of the program can open a network connection, over HTTPS alone and only to the hosts named in the release's signed configuration. Tests capture every byte it sends to the maker's service and fail on any field beyond the documented ones.
+- Exports to anyone outside the utility's workspace pass minimum-cell suppression by default, so that small groups of customers cannot be singled out.
+- The installers are signed with Ed25519, while the product itself carries only permissively licensed code, without any GPL or AGPL code linked into it.
+- Every dependency is pinned to an exact version published at least two weeks earlier, with lock files committed. The build's license check reads each third-party file's own license, keeping out any code the product may not carry.
+
 ## What it is not
 
 - The software does not make a finding of fault: every output states that customer cost responsibility is a cost-of-service allocation under an adopted methodology and not legal responsibility for an ignition.
@@ -93,7 +144,7 @@ flowchart LR
 
 ## How it is kept trustworthy
 
-The software is built with Claude Code under a written specification and process: planned milestones, an independent checkpoint at the end of each one, and automated guards that are each proven to catch the defect they guard against. The build has run five test suites from its start:
+The software is built under a written specification and process: planned milestones, an independent checkpoint at the end of each one, and automated guards that are each proven to catch the defect they guard against. The build has run five test suites from its start:
 
 - The offline suite runs every test with networking cut off.
 - The reproducibility suite repeats each run from its record and compares every output.
