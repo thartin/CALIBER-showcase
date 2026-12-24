@@ -16,23 +16,47 @@ CALIBER is software that utilities run on their own machines, estimating wildfir
 
 ## The modules
 
-The modules are sold as CALIBER Risk, CALIBER Rate Case and, later, CALIBER Operations.
+The modules are sold as CALIBER Risk, CALIBER Rate Case and, later, CALIBER Operations. All three rest on one calibrated wildfire model, which the Risk module runs. Each module can also run on its own, taking its inputs from another module, from the utility's own systems or from another vendor's model, so that utilities can adopt one at a time or use them together in place of a set of separate tools.
 
-| | |
-|---|---|
-| **Risk** | The Risk module estimates wildfire risk for each pole, segment of line and circuit-mile, by cause, from the utility's own history and public records, with its uncertainty. It also prepares a report for the utility's own insurance renewal, which states the risk but does not state any price. |
-| **Rate Case** | The Rate Case module has two halves that work together. *Revenue Requirements* shows where, when and how to invest to reduce wildfire risk, drawing on a library of mitigation measures to find the portfolio that does the most within the budget and the limits on crews, permits and supplies. It lays that portfolio out as a multi-year schedule and carries the plan's cost through to each class's rates. *Rate Design* connects costs to the customers whose service depends on each facility, allocates the authorized revenue requirement so that it reconciles exactly, and evaluates rate-design options and their bill impacts. |
-| **Operations** *(later)* | The Operations module shows each segment's fire risk now and over the coming days, using the same calibrated model fed with live conditions. It presents how familiar today's conditions are to the model as a measure of confidence, with risk levels calibrated to actual fires rather than to past shutoff decisions. The module advises, while the utility sets the levels at which it acts. |
+### CALIBER Risk: the model at the center
 
-Each module runs on its own and can take its inputs from another module, from the utility's own systems or from another vendor's model. Utilities can adopt one module at a time or use them together in place of a set of separate tools.
+CALIBER Risk estimates wildfire risk for each pole, segment of line and circuit-mile, broken down by cause, from the utility's own history and public records. It reports that risk as expected annual loss, ignition frequency, the probability of an escaped fire and tail measures for bad years, each with its uncertainty. For any proposed change, it compares the baseline with the mitigated configuration on the same simulated years and random draws, so that the risk reduction it reports reflects the change rather than differences in the random draws.
+
+The rest of CALIBER draws on the Risk module directly:
+
+- One full simulation stores its results by segment, year and measure, which the planner recombines to answer each change instantly.
+- The effect of every measure in the planner, and the answer to every what-if trial, comes from paired runs of the same model.
+- Its simulated losses become the allocation weights that Rate Design uses to share costs among customers, so the investment case and its allocation come from one model and agree.
+- It prepares a report for the utility's own insurance renewal, which states the risk but does not state any price.
+- The later Operations module evaluates the same calibrated model at live conditions.
+
+### CALIBER Rate Case: planning where to invest
+
+The Revenue Requirements half of CALIBER Rate Case shows where, when and how to invest to reduce wildfire risk, and what the plan does to rates. Its measure library includes covered conductor, undergrounding, protection settings, vegetation programs, inspection frequency, equipment replacement, sectionalizing devices, monitoring, shutoff rules and any product the utility enters. Each measure carries the variables it changes or its own estimated effect by cause, with its uncertainty, source and evidence level. Each also carries its cost, lifetime, lead time, where it can be applied and how it interacts with other measures.
+
+With the Risk module, each measure's effect on each segment comes from paired runs of CALIBER's own model; without it, the Rate Case module compares measures on effects and losses that the utility or another vendor supplies.
+
+The optimizer chooses the measures, places and years that remove the most risk within the yearly budget and the limits on crews, lead times and supplies, holding fixed any project the planner locks. It optimizes across the model's parameter draws rather than only their average, reporting how often the chosen plan stays the best or near-best across them. Its curve of risk reduction against spend shows the plan at each budget. Before a choice stands, the chosen plan and the runner-up are each frozen and tested again on simulated years that were not used to choose either plan, and under the low end of each less-proven effect they rely on; a margin that does not survive is reported as a tie. Wildfire loss, shutoff hours and customer-hours without service are reported separately and combined only with explicit weights.
 
 ### The interactive planner
 
-Planners build and edit an investment plan on a map and a timeline, locking projects and changing limits as they go. They watch wildfire risk, shutoff hours, cost and each class's rate impact update with every change while comparing plans side by side. Those instant figures are always labeled as estimates, with their error; only a full, verified run of a settled plan can go into a filing.
+In the desktop program, the Revenue Requirements half opens on a map and a timeline, where the map shows circuits by expected and bad-year risk and any segment's candidate measures with their effects. Planners add, move, remove or lock projects, set limits and ask the optimizer to fill in the rest, while a slider moves along the curve of risk reduction per dollar. Wildfire risk, shutoff hours, cost and each class's rate impact update as the plan changes, answered instantly from the Risk module's stored results and always labeled as estimates with their error. Plans can be compared side by side, with any recommendation explained by the mechanisms, conditions and segments behind it. Only a full, verified run of a settled plan can go into a filing, with each plan pinned to the model version it was made on.
 
 ### What-if testing
 
-Planners can test a change to the utility's lines and equipment in the model and see the risk reduction it would bring, whether the change moves a line underground, covers a conductor, strengthens poles, widens vegetation clearance or alters protection settings. Each result can be traced back step by step, so the planner can see why the model gives its answer. Every effect is color-coded by the strength of the evidence behind it, leaving the utility to decide how to use it. Machine learning provides instant answers, suggests where an upgrade would work best and what to try, and warns when a question falls outside the model's experience, although it does not set any result by itself. Testing a physical change on our own model requires the Risk module.
+Each what-if trial is a named, saved change to one span, pole, circuit or set of lines, recording the variables changed, the cost and the case it is compared with. The Risk module answers it instantly where its stored results allow and by a full run otherwise, for an average year and a bad one. Each answer gives the risk removed, with its range and evidence level, anything the change makes worse, customer-hours without service, the cost per unit of risk removed and the effect on each class's bills, shown beside leaving the line as it is, covered conductor and undergrounding. Trials can also be asked backward: how much change a target needs, what cost would beat another measure, or where on the system a change would help most.
+
+Each result can be traced link by link (sag, contacts, faults, ignitions, losses) to show why the risk changed, followed back to the first variable the utility can control, and repeated under small perturbations to show whether a benefit is real or chance. Every effect is color-coded by the strength of the evidence behind it, leaving the utility to decide how to use it. Machine learning provides instant answers, suggests where an upgrade would work best and what to try, and warns when a question falls outside the model's experience, although it does not set any result by itself. Once a utility adopts a project, CALIBER keeps its verified prediction link by link and compares it with what actually happens after the work is done.
+
+### CALIBER Rate Case: from the plan to rates
+
+The plan's capital and expense become yearly revenue requirements, using the utility's own project figures where it has them and otherwise a built-in calculation from its return, taxes and depreciation, marked as an estimate. Proposed and estimated amounts are kept apart from authorized ones and carried separately through allocation and rate design to bill impacts by schedule and class. Between two plans, each class's change is split into what comes from the size of the revenue requirement, from the class's share of it and from each adjustment.
+
+The Rate Design half connects costs to the customers whose service depends on each facility, using the Risk module's simulated losses as allocation weights. It then allocates the authorized revenue requirement so that it reconciles exactly and evaluates rate-design options and their bill impacts.
+
+### CALIBER Operations (later)
+
+CALIBER Operations, which comes later, shows each segment's fire risk now and over the coming days, using the same calibrated model fed with live conditions. It presents how familiar today's conditions are to the model as a measure of confidence, with risk levels calibrated to actual fires rather than to past shutoff decisions. The module advises, while the utility sets the levels at which it acts.
 
 ### How the model keeps improving
 
@@ -45,6 +69,8 @@ The software is built for utility rate and risk analysts preparing rate cases, f
 ## What it produces
 
 - Wildfire risk is reported for each pole, each segment of line and each circuit-mile, broken down by cause.
+- Baseline, mitigated and remaining risk for every measure is reported with the paired risk reduction and its interval.
+- The curve of risk reduction against spend shows the best plan at each budget.
 - What-if results cover proposed changes to lines and equipment, each with its evidence level.
 - Investment plans set out which measures to use, where and in which years, how much risk each removes for its cost, and what the plan does to each class's rates.
 - Each customer class's share of responsibility for wildfire costs is reported with its uncertainty.
@@ -59,12 +85,17 @@ The software is built for utility rate and risk analysts preparing rate cases, f
 flowchart LR
   U["The utility's own data<br/>facilities, network,<br/>customers, history"] --> R
   P["Public records<br/>fire, weather,<br/>landscape"] --> R
-  R["Risk<br/>risk by facility"] --> RR["Rate Case:<br/>Revenue Requirements<br/>where, when and how to invest"]
-  RR --> RD["Rate Case:<br/>Rate Design<br/>cost responsibility,<br/>allocation, rate design"]
+  R["CALIBER Risk<br/>calibrated, simulated risk<br/>by pole, segment and cause"]
+  subgraph RC["CALIBER Rate Case"]
+    PL["Planner and<br/>what-if testing"] --> RR["Revenue Requirements<br/>the plan's cost by year"]
+    RR --> RD["Rate Design<br/>cost responsibility,<br/>allocation, rate design"]
+  end
+  R -- "stored results by<br/>segment, year and measure" --> PL
+  R -- "simulated losses as<br/>allocation weights" --> RD
   RD --> T["Testimony and<br/>commission review"]
-  X["Other models and the<br/>utility's own systems"] -.-> RR
+  X["Other models and the<br/>utility's own systems"] -.-> PL
   X -.-> RD
-  R -.-> OP["Operations (later)<br/>live risk"]
+  R -.-> OP["CALIBER Operations (later)<br/>live risk"]
 ```
 
 ## For modelers: how it works inside
