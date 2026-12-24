@@ -1,10 +1,10 @@
-# Wildfire Cost Causation
+# CALIBER
 
-**Wildfire Cost Causation provides electric utilities with wildfire risk, investment planning and cost-causation evidence, in modules that work alone or together.**
+**CALIBER (Calibrated Asset-Level Ignition, Burn and Expense Responsibility) provides electric utilities with wildfire risk, investment planning and cost-causation evidence, in modules that work alone or together.**
 
 By **Adam Hatefi** · [Owrang Solutions](https://owrang.io/solutions/) · In development
 
-> This showcase repository describes the product, whose source code is private and is not included here; *Wildfire Cost Causation* is a working name.
+> This showcase repository describes the product, although its source code is private and is not included here.
 
 ---
 
@@ -12,9 +12,11 @@ By **Adam Hatefi** · [Owrang Solutions](https://owrang.io/solutions/) · In dev
 
 Wildfire costs have become a major part of what electric utilities ask their customers to pay: mitigation, insurance, and the consequences of fires. Utilities must decide where and when to spend to reduce the risk, just as every rate case must decide how the costs are shared among customers. Without evidence about where the risk actually sits on the system, what each measure would do about it, and whose service depends on each facility, those decisions fall back on broad averages.
 
-Wildfire Cost Causation is software that utilities run on their own machines, estimating wildfire risk on each of their transmission and distribution facilities from historical evidence. It shows where, when and how to invest to reduce that risk and what the plan does to rates. The software then turns the result into revenue-allocation and rate-design evidence for a rate case, with every result reproducible and every policy choice stated openly.
+CALIBER is software that utilities run on their own machines, estimating wildfire risk on each of their transmission and distribution facilities from historical evidence. It shows where, when and how to invest to reduce that risk and what the plan does to rates. The software then turns the result into revenue-allocation and rate-design evidence for a rate case, with every result reproducible and every policy choice stated openly.
 
 ## The modules
+
+The modules are sold as CALIBER Risk, CALIBER Rate Case and, later, CALIBER Operations.
 
 | | |
 |---|---|
@@ -154,7 +156,7 @@ The software is built under a written specification and process: planned milesto
 
 ## Where it stands (December 2026)
 
-Wildfire Cost Causation is in development, with a build that began in December 2026. So far the build has produced data import and quality checks, a demo utility made from public data, and the tracing of which customers depend on each line. Cost allocation, reconciliation and rate design are also built, working from outside or simple risk inputs until the risk model is ready. Calibrating the risk model on historical records is under way now, after which come the rest of the risk model and what-if testing, then the desktop application and a full demo study. The Risk and Rate Case modules are being built first, with Operations last. The software is not yet ready for use on a real utility's data.
+CALIBER is in development, with a build that began in December 2026. So far the build has produced data import and quality checks, a demo utility made from public data, and the tracing of which customers depend on each line. Cost allocation, reconciliation and rate design are also built, working from outside or simple risk inputs until the risk model is ready. Calibrating the risk model on historical records is under way now, after which come the rest of the risk model and what-if testing, then the desktop application and a full demo study. The Risk and Rate Case modules are being built first, with Operations last. The software is not yet ready for use on a real utility's data.
 
 ---
 
