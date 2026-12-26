@@ -194,5 +194,5 @@ CALIBER is in development, with a build that began in December 2026. So far the 
 ### About this repository
 
 This repository does not contain any of the product's source code; the product and its code are proprietary and confidential.
-Copyright © 2026 Adam Hatefi. All rights reserved.
+Copyright © 2026 Owrang Studios Inc. All rights reserved.
 Questions and requests for early access can be sent through the contact page at [owrang.io/contact](https://owrang.io/contact/).
